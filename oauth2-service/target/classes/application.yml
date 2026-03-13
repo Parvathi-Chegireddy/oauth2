@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: oauth2-service
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 674418730021-t92b06j3u92o1a1r2dr4bchlfg0jltcf.apps.googleusercontent.com
+            client-secret: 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
+            scope:
+              - email
+              - profile
+          github:
+            client-id: Ov23liizAu9f4IbWK7OW
+            client-secret: 880fb99ac5bf6ff06a7c916c29e3f65708d54eaf
+            scope:
+              - user:email
+              - read:user
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/span
+    username: postgres
+    password: 12345
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 9092
